@@ -2,6 +2,68 @@ const envelope = document.querySelector('#envelope');
 const openButton = document.querySelector('#openButton');
 const fireworksCanvas = document.querySelector('#fireworks');
 const fireworksContext = fireworksCanvas.getContext('2d');
+const wishPopup = document.querySelector('#wishPopup');
+const typewriterBlocks = [...document.querySelectorAll('.letter .typewriter')].map(element => {
+  const text = element.textContent.trim();
+  element.setAttribute('aria-label', text);
+  return { element, characters: Array.from(text) };
+});
+let typingTimer = null;
+let typingRun = 0;
+let wishTimer = null;
+
+function cancelTypewriter() {
+  typingRun += 1;
+  if (typingTimer !== null) clearTimeout(typingTimer);
+  typingTimer = null;
+  typewriterBlocks.forEach(({ element }) => element.classList.remove('typing'));
+}
+
+function startTypewriter() {
+  cancelTypewriter();
+  typewriterBlocks.forEach(({ element }) => { element.textContent = ''; });
+  const thisRun = typingRun;
+  let blockIndex = 0;
+
+  function typeNextBlock() {
+    if (thisRun !== typingRun || blockIndex >= typewriterBlocks.length) return;
+    const { element, characters } = typewriterBlocks[blockIndex];
+    let characterIndex = 0;
+    element.textContent = '';
+    element.classList.add('typing');
+
+    function typeCharacter() {
+      if (thisRun !== typingRun) return;
+      element.textContent += characters[characterIndex];
+      characterIndex += 1;
+      if (characterIndex < characters.length) {
+        typingTimer = setTimeout(typeCharacter, 22);
+      } else {
+        element.classList.remove('typing');
+        blockIndex += 1;
+        typingTimer = setTimeout(typeNextBlock, 300);
+      }
+    }
+
+    typeCharacter();
+  }
+
+  typeNextBlock();
+}
+
+function showWish(text) {
+  if (wishTimer !== null) clearTimeout(wishTimer);
+  wishPopup.textContent = text;
+  wishPopup.hidden = false;
+  requestAnimationFrame(() => wishPopup.classList.add('show'));
+  wishTimer = setTimeout(() => {
+    wishPopup.classList.remove('show');
+    wishTimer = setTimeout(() => {
+      wishPopup.hidden = true;
+      wishTimer = null;
+    }, 250);
+  }, 3200);
+}
 
 function releaseConfetti() {
   const colors = ['#e7bd76', '#f4e2b9', '#d5757d', '#a797d2', '#fffaf0'];
@@ -89,8 +151,16 @@ openButton.addEventListener('click', () => {
   const isOpen = envelope.classList.toggle('open');
   envelope.querySelector('.letter').setAttribute('aria-hidden', String(!isOpen));
   openButton.innerHTML = isOpen ? '<span>✦</span> Cerrar mi carta' : '<span>✉</span> Abrir mi carta';
+  if (isOpen) {
+    typewriterBlocks.forEach(({ element }) => { element.textContent = ''; });
+    typingTimer = setTimeout(startTypewriter, 450);
+  } else cancelTypewriter();
 });
 
 envelope.querySelector('.letter').addEventListener('transitionend', event => {
   if (event.propertyName === 'transform' && envelope.classList.contains('open')) celebrate();
+});
+
+document.querySelectorAll('.star[data-wish]').forEach(star => {
+  star.addEventListener('click', () => showWish(star.dataset.wish));
 });

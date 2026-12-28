@@ -18,8 +18,13 @@
 
 <body>
   <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
-  <div class="sky" aria-hidden="true"><span class="star s1">✦</span><span class="star s2">✧</span><span
-      class="star s3">✦</span><span class="star s4">✧</span><span class="star s5">✦</span><span class="star s6">✧</span>
+  <div class="sky" role="group" aria-label="Deseos para Helen">
+    <button class="star s1" type="button" aria-label="Mostrar un deseo para 2027" data-wish="Que 2027 te regale muchos momentos para sonreír ✨">✦</button>
+    <button class="star s2" type="button" aria-label="Mostrar un deseo para 2027" data-wish="Que se cumplan esas metas que llevas en el corazón ✨">✧</button>
+    <button class="star s3" type="button" aria-label="Mostrar un deseo para 2027" data-wish="Que nunca te falten amor, paz y aventuras bonitas ❤️">✦</button>
+    <button class="star s4" type="button" aria-label="Mostrar un deseo para 2027" data-wish="Que este año te sorprenda con nuevas bendiciones ✨">✧</button>
+    <button class="star s5" type="button" aria-label="Mostrar un deseo para 2027" data-wish="Que encuentres alegría hasta en los días sencillos 🌟">✦</button>
+    <button class="star s6" type="button" aria-label="Mostrar un deseo para 2027" data-wish="Que 2027 te acerque a todo lo que sueñas 💫">✧</button>
   </div>
   <main class="page">
     <section class="intro" aria-labelledby="headline">
@@ -34,15 +39,15 @@
         <div class="envelope-back"></div>
         <article class="letter" id="letter" aria-hidden="true">
           <div class="letter-top"><span>CON CARIÑO</span><span class="tiny-spark">✦</span></div>
-          <h2>Feliz año Helen ✨</h2>
-          <p>Espero que lo estés disfrutando y pasando con tu familia. Te deseo lo mejor para este nuevo año, que esté lleno de bendiciones, nuevas experiencias y excesos jsjs. Espero que puedas cumplir todas tus metas. Sabes que puedes contar conmigo para lo que necesites.</p>
-          <p>Nunca cambies, que eres una persona con un corazón muy bonito. Siempre mantén tu esencia, que ninguna mala experiencia te haga cambiar.</p>
-          <p class="wish">La quiero mucho ✨❤️</p>
+          <h2 class="typewriter">Feliz año Helen ✨</h2>
+          <p class="typewriter">Espero que lo estés disfrutando y pasando con tu familia. Te deseo lo mejor para este nuevo año, que esté lleno de bendiciones, nuevas experiencias y excesos jsjs. Espero que puedas cumplir todas tus metas. Sabes que puedes contar conmigo para lo que necesites.</p>
+          <p class="typewriter">Nunca cambies, que eres una persona con un corazón muy bonito. Siempre mantén tu esencia, que ninguna mala experiencia te haga cambiar.</p>
+          <p class="wish typewriter">La quiero mucho ✨❤️</p>
           <div class="letter-footer">UN AÑO LLENO DE POSIBILIDADES</div>
         </article>
         <div class="envelope-front"></div>
         <div class="envelope-flap"></div>
-        <div class="seal" aria-hidden="true">✦</div>
+        <div class="seal" aria-hidden="true">H</div>
       </div>
     </section>
 
@@ -52,6 +57,7 @@
 
     <footer>Hecha con cariño para celebrar lo que viene <span>✦</span></footer>
   </main>
+  <div class="wish-popup" id="wishPopup" role="status" aria-live="polite" hidden></div>
 </body>
 
 </html>
