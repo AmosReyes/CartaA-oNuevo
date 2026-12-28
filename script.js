@@ -182,6 +182,14 @@ letter.addEventListener('transitionend', event => {
   }
 });
 
-document.querySelectorAll('.star[data-wish]').forEach(star => {
+const starButtons = [...document.querySelectorAll('.star[data-wish]')];
+const starSizes = starButtons.map((_, index) => [9, 12, 14, 17][index % 4]);
+for (let index = starSizes.length - 1; index > 0; index--) {
+  const randomIndex = Math.floor(Math.random() * (index + 1));
+  [starSizes[index], starSizes[randomIndex]] = [starSizes[randomIndex], starSizes[index]];
+}
+
+starButtons.forEach((star, index) => {
+  star.style.setProperty('--star-size', `${starSizes[index]}px`);
   star.addEventListener('click', () => showWish(star.dataset.wish));
 });
