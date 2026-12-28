@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17142b">
+  <meta name="description" content="Una carta digital para desear un feliz Año Nuevo.">
+  <title>Una carta para ti · Feliz Año Nuevo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true"><span class="star s1">✦</span><span class="star s2">✧</span><span
+      class="star s3">✦</span><span class="star s4">✧</span><span class="star s5">✦</span><span class="star s6">✧</span>
+  </div>
+  <main class="page">
+    <header class="brand"><span class="brand-mark">✳</span> </header>
+    <section class="intro" aria-labelledby="headline">
+      <p class="eyebrow">Un nuevo comienzo está por llegar</p>
+      <h1 id="headline">Para alguien<br><em>muy especial</em></h1>
+      <p class="subtitle">Hay palabras que merecen comenzar el año contigo.</p>
+    </section>
+
+    <section class="letter-wrap" aria-label="Carta de Año Nuevo">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <article class="letter" id="letter" aria-hidden="true">
+          <div class="letter-top"><span>CON CARIÑO</span><span class="tiny-spark">✦</span></div>
+          <h2>Feliz año Helen ✨</h2>
+          <p>Espero que lo estés disfrutando y pasando con tu familia. Te deseo lo mejor para este nuevo año, que esté lleno de bendiciones, nuevas experiencias y excesos jsjs. Espero que puedas cumplir todas tus metas. Sabes que puedes contar conmigo para lo que necesites.</p>
+          <p>Nunca cambies, que eres una persona con un corazón muy bonito. Siempre mantén tu esencia, que ninguna mala experiencia te haga cambiar.</p>
+          <p class="wish">La quiero mucho ✨❤️</p>
+          <div class="signature" id="signature"><span id="signatureName"></span></div>
+          <div class="letter-footer">UN AÑO LLENO DE POSIBILIDADES</div>
+        </article>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="seal" aria-hidden="true">✦</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button class="primary" id="openButton" type="button"><span>✉</span> Abrir mi carta</button>
+      <button class="secondary" id="shareButton" type="button" hidden>Compartir carta <span>↗</span></button>
+    </div>
+
+    <section class="personalize" aria-label="Personaliza la carta">
+      <p>Hazla tuya</p>
+      <div class="fields">
+        <label>Tu nombre<input id="nameInput" type="text" maxlength="32" placeholder="Escribe tu nombre"></label>
+        <label>Para quién es<input id="recipientInput" type="text" maxlength="32"
+            placeholder="Alguien especial"></label>
+      </div>
+    </section>
+    <footer>Hecha con cariño para celebrar lo que viene <span>✦</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
