@@ -1,4 +1,6 @@
 const envelope = document.querySelector('#envelope');
+const letter = envelope.querySelector('.letter');
+const letterWrap = document.querySelector('.letter-wrap');
 const openButton = document.querySelector('#openButton');
 const fireworksCanvas = document.querySelector('#fireworks');
 const fireworksContext = fireworksCanvas.getContext('2d');
@@ -11,6 +13,16 @@ const typewriterBlocks = [...document.querySelectorAll('.letter .typewriter')].m
 let typingTimer = null;
 let typingRun = 0;
 let wishTimer = null;
+let letterFullyOpen = false;
+
+function updateLetterSpacing() {
+  if (!letterFullyOpen) return;
+  const overflow = letter.getBoundingClientRect().bottom - letterWrap.getBoundingClientRect().bottom;
+  letterWrap.style.marginBottom = `${Math.max(24, overflow + 24)}px`;
+}
+
+const letterSizeObserver = new ResizeObserver(updateLetterSpacing);
+letterSizeObserver.observe(letter);
 
 function cancelTypewriter() {
   typingRun += 1;
@@ -152,13 +164,22 @@ openButton.addEventListener('click', () => {
   envelope.querySelector('.letter').setAttribute('aria-hidden', String(!isOpen));
   openButton.innerHTML = isOpen ? '<span>✦</span> Cerrar mi carta' : '<span>✉</span> Abrir mi carta';
   if (isOpen) {
+    letterFullyOpen = false;
     typewriterBlocks.forEach(({ element }) => { element.textContent = ''; });
     typingTimer = setTimeout(startTypewriter, 450);
   } else cancelTypewriter();
 });
 
-envelope.querySelector('.letter').addEventListener('transitionend', event => {
-  if (event.propertyName === 'transform' && envelope.classList.contains('open')) celebrate();
+letter.addEventListener('transitionend', event => {
+  if (event.propertyName !== 'transform') return;
+  if (envelope.classList.contains('open')) {
+    letterFullyOpen = true;
+    updateLetterSpacing();
+    celebrate();
+  } else {
+    letterFullyOpen = false;
+    letterWrap.style.marginBottom = '';
+  }
 });
 
 document.querySelectorAll('.star[data-wish]').forEach(star => {
