@@ -1,36 +1,7 @@
 const envelope = document.querySelector('#envelope');
 const openButton = document.querySelector('#openButton');
-const shareButton = document.querySelector('#shareButton');
-const recipientInput = document.querySelector('#recipientInput');
-const nameInput = document.querySelector('#nameInput');
-const signatureName = document.querySelector('#signatureName');
-const headline = document.querySelector('#headline');
-const toast = document.querySelector('#toast');
 const fireworksCanvas = document.querySelector('#fireworks');
 const fireworksContext = fireworksCanvas.getContext('2d');
-let toastTimer;
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
-}
-
-function updatePersonalization() {
-  const recipient = recipientInput.value.trim();
-  headline.innerHTML = recipient
-    ? `Para <em>${escapeHtml(recipient)}</em>`
-    : 'Para alguien<br><em>muy especial</em>';
-  const sender = nameInput.value.trim();
-  signatureName.textContent = sender;
-}
-
-function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, char => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[char]);
-}
 
 function releaseConfetti() {
   const colors = ['#e7bd76', '#f4e2b9', '#d5757d', '#a797d2', '#fffaf0'];
@@ -118,28 +89,8 @@ openButton.addEventListener('click', () => {
   const isOpen = envelope.classList.toggle('open');
   envelope.querySelector('.letter').setAttribute('aria-hidden', String(!isOpen));
   openButton.innerHTML = isOpen ? '<span>✦</span> Cerrar mi carta' : '<span>✉</span> Abrir mi carta';
-  shareButton.hidden = !isOpen;
 });
 
 envelope.querySelector('.letter').addEventListener('transitionend', event => {
   if (event.propertyName === 'transform' && envelope.classList.contains('open')) celebrate();
-});
-
-recipientInput.addEventListener('input', updatePersonalization);
-nameInput.addEventListener('input', updatePersonalization);
-
-shareButton.addEventListener('click', async () => {
-  const recipient = recipientInput.value.trim();
-  const sender = nameInput.value.trim() || 'Tu nombre';
-  const message = `¡Feliz Año Nuevo${recipient ? `, ${recipient}` : ''}! Que este año te traiga felicidad, salud, sueños cumplidos y momentos bonitos. Con mucho cariño, ${sender} ✨`;
-  try {
-    if (navigator.share) {
-      await navigator.share({ title: 'Una carta para ti · Feliz Año Nuevo', text: message });
-    } else {
-      await navigator.clipboard.writeText(message);
-      showToast('Mensaje copiado. ¡Ya puedes compartirlo!');
-    }
-  } catch (error) {
-    if (error.name !== 'AbortError') showToast('No se pudo compartir en este momento.');
-  }
 });
