@@ -48,6 +48,7 @@ button:hover { transform:translateY(-2px); }
 .primary span { margin-right:8px; font-size:15px; }
 footer { margin-top:17px; color:#827b97; font-size:9px; letter-spacing:.03em; }
 footer span { color:var(--gold); margin-left:5px; }
+.star-hint { display:block; margin-top:9px; color:#c5b9d7; font-size:clamp(10px,2.8vw,12px); letter-spacing:.02em; }
 .sky { position:fixed; z-index:2; inset:0; overflow:hidden; pointer-events:none; }
 .star { position:absolute; display:grid; place-items:center; padding:8px; border:0; border-radius:50%; background:transparent; color:#e9cd91; font-size:var(--star-size,14px); opacity:.45; line-height:1; cursor:pointer; pointer-events:auto; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; animation:twinkle 3s ease-in-out infinite alternate; transition:color .2s,opacity .2s,transform .2s; }
 .star:hover, .star:focus-visible { color:#fff2c8; opacity:1; transform:scale(1.35) rotate(12deg); }
