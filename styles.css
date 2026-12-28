@@ -104,3 +104,7 @@ footer span { color:var(--gold); margin-left:5px; }
   .confetti { animation-duration:var(--duration)!important; }
   .letter-wrap:has(.open) .glow { animation-duration:1.2s!important; }
 }
+
+.intro { transition: opacity .4s; }
+body:has(.envelope.open) .intro { opacity: 0; }
+.letter-wrap { z-index: 3; }
