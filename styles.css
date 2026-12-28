@@ -63,18 +63,19 @@ footer span { color:var(--gold); margin-left:5px; }
 @media (max-width:520px) {
   .letter-wrap { --letter-lift:clamp(42px, 12vw, 48px); margin-top:10px; }
   .envelope { top:clamp(22px, 6vw, 26px); }
-  .s1 { top:4%; left:6%; }
-  .s6 { top:6%; right:6%; }
-  .s2 { top:28%; right:2%; }
-  .s3 { top:39%; left:1%; }
-  .s5 { top:58%; left:3%; }
-  .s4 { top:90%; right:5%; }
-  .s7 { top:13%; left:2%; }
-  .s8 { top:19%; right:2%; }
-  .s9 { top:43%; right:1%; }
-  .s10 { top:51%; left:1%; }
-  .s11 { top:70%; right:1%; }
-  .s12 { top:79%; left:1%; }
+  .star { top:max(2px, env(safe-area-inset-top)); width:clamp(18px, 6vw, 24px); height:clamp(18px, 6vw, 24px); padding:2px; font-size:clamp(9px, 2.8vw, 12px); }
+  .s1 { left:2%; }
+  .s2 { left:10%; }
+  .s3 { left:18%; }
+  .s4 { left:26%; }
+  .s5 { left:34%; }
+  .s6 { left:42%; }
+  .s7 { left:50%; }
+  .s8 { left:58%; }
+  .s9 { left:66%; }
+  .s10 { left:74%; }
+  .s11 { left:82%; }
+  .s12 { left:90%; }
 }
 @media (max-width:360px) {
   .page { width:calc(100% - 28px); }
