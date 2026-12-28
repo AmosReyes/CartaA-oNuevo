@@ -60,7 +60,7 @@ footer span { color:var(--gold); margin-left:5px; }
 .typewriter.typing::after { content:"▍"; margin-left:1px; color:#b38857; animation:caretBlink .75s step-end infinite; }
 .confetti { position:fixed; z-index:9; top:-16px; width:8px; height:12px; border-radius:2px; pointer-events:none; animation:confettiFall var(--duration) cubic-bezier(.2,.65,.4,1) forwards; }
 @keyframes confettiFall { to { transform:translate3d(var(--drift),105vh,0) rotate(760deg); opacity:.12; } }
-.wish-popup { position:fixed; z-index:12; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 14px); width:max-content; max-width:min(86vw,360px); padding:9px 14px; border:1px solid #e7bd766b; border-radius:999px; color:#fff8e9; background:rgba(43,36,65,.96); box-shadow:0 4px 16px #09071360; font-size:clamp(11px,3vw,13px); line-height:1.35; text-align:center; opacity:0; transition:opacity .18s ease; pointer-events:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+.wish-popup { position:fixed; z-index:12; left:50%; top:50%; bottom:auto; width:max-content; max-width:min(86vw,360px); padding:9px 14px; border:1px solid #e7bd766b; border-radius:999px; color:#fff8e9; background:rgba(43,36,65,.96); box-shadow:0 4px 16px #09071360; font-size:clamp(11px,3vw,13px); line-height:1.35; text-align:center; opacity:0; transform:translate(-50%,-50%); transition:opacity .18s ease; pointer-events:none; user-select:none; -webkit-tap-highlight-color:transparent; }
 .wish-popup.show { opacity:1; }
 @media (max-width:520px) {
   .letter-wrap { --letter-lift:clamp(42px, 12vw, 48px); margin-top:10px; }
